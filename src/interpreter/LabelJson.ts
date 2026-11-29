@@ -122,19 +122,20 @@ export default class LabelJson<T extends {} = object> extends LabelAbstract<Labe
     private skipEmptyDialogs: boolean = false;
 
     /**
-     * Returns the SHA-1 hash of the raw step at the given index.
-     * Can be used to detect step changes across label reloads.
+     * Returns the SHA-1 hash of the raw step at the given index: its JSON for a plain step, its
+     * source code for a step factory function. Pixi'VN uses it to detect step changes when a save
+     * is loaded after a game update.
      *
      * @param index - Zero-based index of the step.
      * @returns The hex SHA-1 string, or `undefined` if the index is out of range.
      */
     public getStepSha(index: number): string | undefined {
-        if (index < 0 || index >= this.steps.length) {
+        if (index < 0 || index >= this._steps.length) {
             return undefined;
         }
         const step = this._steps[index];
-        const sha1String = sha1(step.toString().toLocaleLowerCase());
-        return sha1String.toString();
+        const source = typeof step === "function" ? step.toString() : JSON.stringify(step);
+        return sha1(source).toString();
     }
 
     private getDialogueText(
