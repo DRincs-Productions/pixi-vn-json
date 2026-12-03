@@ -26,11 +26,11 @@
     "check": "biome check",
     "format": "biome format --write",
     "test": "vitest",
-    "test:cdn": "npm run build && node scripts/test-pencode-local.mjs",
+    "test:cdn": "bun run build && node scripts/test-pencode-local.mjs",
     "docs": "typedoc",
-    "playground:install": "npm ci -w playground",
-    "playground:dev": "npm run build && npm run dev -w playground",
-    "playground:preview": "npm run build && npm run build -w playground && npm run preview -w playground",
+    "playground:install": "bun install --frozen-lockfile --filter playground",
+    "playground:dev": "bun run build && bun run --filter playground dev",
+    "playground:preview": "bun run build && bun run --filter playground build && bun run --filter playground preview",
     "skills:validate": "node scripts/validate-skills.mjs"
   },
   "exports": {
@@ -40,7 +40,7 @@
       "require": "./dist/index.cjs",
       "default": "./dist/index.mjs"
     },
-    "./core": {
+        "./core": {
       "types": "./dist/core.d.ts",
       "import": "./dist/core.mjs",
       "require": "./dist/core.cjs",
