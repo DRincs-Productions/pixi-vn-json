@@ -98,7 +98,7 @@ export default defineConfig((options) => {
                 index: "src/index.ts",
             },
             format: ["cjs", "esm"],
-            dts: { only: true },
+            dts: { only: true, compilerOptions: { rootDir: "." } },
             clean: false,
         }),
     ];
