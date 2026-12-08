@@ -1,4 +1,5 @@
 import { animateOperation, effectOperation, imageOperation } from "@/actions/canvas";
+import type { PixiVNJsonAnimateSequence } from "@/schema/PixiVNJsonCanvasAnimate";
 import { canvas, effects, ImageSprite, transitions } from "@drincs/pixi-vn/canvas";
 import { afterEach, expect, test, vi } from "vitest";
 
@@ -152,7 +153,10 @@ test("canvas animate calls canvas.animate with keyframes", () => {
 
 test("canvas animate-sequence calls canvas.animate with the sequence", () => {
     const spy = vi.spyOn(canvas, "animate").mockReturnValue("id");
-    const sequence = [{ x: 100 }, { y: 50 }] as never;
-    animateOperation({ type: "animate-sequence", alias: "a", sequence, options: { repeat: 1 } });
-    expect(spy).toHaveBeenCalledWith("a", sequence, { repeat: 1 }, undefined);
+    const sequence: PixiVNJsonAnimateSequence<ImageSprite>["sequence"] = [
+        [{ x: 100 }],
+        [{ y: 50 }, { duration: 0.5, position: "<<", ease: "outQuad" }],
+    ];
+    animateOperation({ type: "animate-sequence", alias: "a", sequence, options: { loop: 1 } });
+    expect(spy).toHaveBeenCalledWith("a", sequence, { loop: 1 }, undefined);
 });

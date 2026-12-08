@@ -11,3711 +11,4205 @@
  * transition name.
  */
 export const entranceTransitionKeySchemas: Record<string, object> = {
-    dissolve: {
-        type: "object",
-        properties: {
-            completeOnContinue: {
-                type: "boolean",
+    "dissolve": {
+        "type": "object",
+        "properties": {
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    fade: {
-        type: "object",
-        properties: {
-            completeOnContinue: {
-                type: "boolean",
+    "fade": {
+        "type": "object",
+        "properties": {
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    movein: {
-        type: "object",
-        properties: {
-            direction: {
-                enum: ["left", "right", "up", "down"],
+    "movein": {
+        "type": "object",
+        "properties": {
+            "direction": {
+                "enum": [
+                    "up",
+                    "down",
+                    "left",
+                    "right"
+                ]
             },
-            motionBlur: {
-                anyOf: [
+            "motionBlur": {
+                "anyOf": [
                     {
-                        type: "number",
+                        "type": "number"
                     },
                     {
-                        const: false,
+                        "const": false
                     },
                     {
-                        const: true,
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    zoomin: {
-        type: "object",
-        properties: {
-            direction: {
-                enum: ["left", "right", "up", "down"],
+    "zoomin": {
+        "type": "object",
+        "properties": {
+            "direction": {
+                "enum": [
+                    "up",
+                    "down",
+                    "left",
+                    "right"
+                ]
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    pushin: {
-        type: "object",
-        properties: {
-            direction: {
-                enum: ["left", "right", "up", "down"],
+    "pushin": {
+        "type": "object",
+        "properties": {
+            "direction": {
+                "enum": [
+                    "up",
+                    "down",
+                    "left",
+                    "right"
+                ]
             },
-            motionBlur: {
-                anyOf: [
+            "motionBlur": {
+                "anyOf": [
                     {
-                        type: "number",
+                        "type": "number"
                     },
                     {
-                        const: false,
+                        "const": false
                     },
                     {
-                        const: true,
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    wipein: {
-        type: "object",
-        properties: {
-            angle: {
-                type: "number",
+    "wipein": {
+        "type": "object",
+        "properties": {
+            "angle": {
+                "type": "number"
             },
-            direction: {
-                enum: ["left", "right", "up", "down"],
+            "direction": {
+                "enum": [
+                    "up",
+                    "down",
+                    "left",
+                    "right"
+                ]
             },
-            invert: {
-                type: "boolean",
+            "invert": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    irisin: {
-        type: "object",
-        properties: {
-            origin: {
-                type: "object",
+    "irisin": {
+        "type": "object",
+        "properties": {
+            "origin": {
+                "type": "object"
             },
-            aspect: {
-                type: "number",
+            "aspect": {
+                "type": "number"
             },
-            direction: {
-                enum: ["expand", "contract"],
+            "direction": {
+                "enum": [
+                    "expand",
+                    "contract"
+                ]
             },
-            invert: {
-                type: "boolean",
+            "invert": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    splitin: {
-        type: "object",
-        properties: {
-            direction: {
-                enum: ["inward", "outward"],
+    "splitin": {
+        "type": "object",
+        "properties": {
+            "direction": {
+                "enum": [
+                    "inward",
+                    "outward"
+                ]
             },
-            orientation: {
-                enum: ["horizontal", "vertical"],
+            "orientation": {
+                "enum": [
+                    "horizontal",
+                    "vertical"
+                ]
             },
-            origin: {
-                type: "number",
+            "origin": {
+                "type": "number"
             },
-            invert: {
-                type: "boolean",
+            "invert": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    blurin: {
-        type: "object",
-        properties: {
-            strength: {
-                type: "number",
+    "blurin": {
+        "type": "object",
+        "properties": {
+            "strength": {
+                "type": "number"
             },
-            quality: {
-                type: "number",
+            "quality": {
+                "type": "number"
             },
-            fadeComponent: {
-                type: "boolean",
+            "fadeComponent": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    pixelatein: {
-        type: "object",
-        properties: {
-            pixelSize: {
-                type: "number",
+    "pixelatein": {
+        "type": "object",
+        "properties": {
+            "pixelSize": {
+                "type": "number"
             },
-            direction: {
-                enum: ["up-left", "up-right", "down-left", "down-right"],
+            "direction": {
+                "enum": [
+                    "up-left",
+                    "up-right",
+                    "down-left",
+                    "down-right"
+                ]
             },
-            fadeComponent: {
-                type: "boolean",
+            "fadeComponent": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    flashin: {
-        type: "object",
-        properties: {
-            color: {
-                type: ["string", "number", "object"],
+    "flashin": {
+        "type": "object",
+        "properties": {
+            "color": {
+                "type": [
+                    "string",
+                    "number",
+                    "object"
+                ]
             },
-            maxAlpha: {
-                type: "number",
+            "maxAlpha": {
+                "type": "number"
             },
-            holdDuration: {
-                type: "number",
+            "holdDuration": {
+                "type": "number"
             },
-            pulses: {
-                type: "number",
+            "pulses": {
+                "type": "number"
             },
-            fadeComponent: {
-                type: "boolean",
+            "fadeComponent": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    glitchin: {
-        type: "object",
-        properties: {
-            strength: {
-                type: "number",
+    "glitchin": {
+        "type": "object",
+        "properties": {
+            "strength": {
+                "type": "number"
             },
-            bursts: {
-                type: "number",
+            "bursts": {
+                "type": "number"
             },
-            slices: {
-                type: "number",
+            "slices": {
+                "type": "number"
             },
-            rgbSplit: {
-                type: "number",
+            "rgbSplit": {
+                "type": "number"
             },
-            fadeComponent: {
-                type: "boolean",
+            "fadeComponent": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    twistin: {
-        type: "object",
-        properties: {
-            angle: {
-                type: "number",
+    "twistin": {
+        "type": "object",
+        "properties": {
+            "angle": {
+                "type": "number"
             },
-            radius: {
-                type: "number",
+            "radius": {
+                "type": "number"
             },
-            origin: {
-                type: "object",
+            "origin": {
+                "type": "object"
             },
-            fadeComponent: {
-                type: "boolean",
+            "fadeComponent": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    warpin: {
-        type: "object",
-        properties: {
-            strength: {
-                type: "number",
+    "warpin": {
+        "type": "object",
+        "properties": {
+            "strength": {
+                "type": "number"
             },
-            origin: {
-                type: "object",
+            "origin": {
+                "type": "object"
             },
-            fadeComponent: {
-                type: "boolean",
+            "fadeComponent": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    ripplein: {
-        type: "object",
-        properties: {
-            origin: {
-                type: "object",
+    "ripplein": {
+        "type": "object",
+        "properties": {
+            "origin": {
+                "type": "object"
             },
-            amplitude: {
-                type: "number",
+            "amplitude": {
+                "type": "number"
             },
-            wavelength: {
-                type: "number",
+            "wavelength": {
+                "type": "number"
             },
-            speed: {
-                type: "number",
+            "speed": {
+                "type": "number"
             },
-            fadeComponent: {
-                type: "boolean",
+            "fadeComponent": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    noisedissolvein: {
-        type: "object",
-        properties: {
-            edge: {
-                enum: ["hard", "soft"],
+    "noisedissolvein": {
+        "type": "object",
+        "properties": {
+            "edge": {
+                "enum": [
+                    "hard",
+                    "soft"
+                ]
             },
-            noiseScale: {
-                type: "number",
+            "noiseScale": {
+                "type": "number"
             },
-            seed: {
-                type: "number",
+            "seed": {
+                "type": "number"
             },
-            fadeComponent: {
-                type: "boolean",
+            "fadeComponent": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    tvin: {
-        type: "object",
-        properties: {
-            lineThickness: {
-                type: "number",
+    "tvin": {
+        "type": "object",
+        "properties": {
+            "lineThickness": {
+                "type": "number"
             },
-            brightness: {
-                type: "number",
+            "brightness": {
+                "type": "number"
             },
-            scanlines: {
-                type: "boolean",
+            "scanlines": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
+        "additionalProperties": false
     },
-    pinchin: {
-        type: "object",
-        properties: {
-            strength: {
-                type: "number",
+    "pinchin": {
+        "type": "object",
+        "properties": {
+            "strength": {
+                "type": "number"
             },
-            mode: {
-                enum: ["pinch", "bulge"],
+            "mode": {
+                "enum": [
+                    "pinch",
+                    "bulge"
+                ]
             },
-            radius: {
-                type: "number",
+            "radius": {
+                "type": "number"
             },
-            origin: {
-                type: "object",
+            "origin": {
+                "type": "object"
             },
-            fadeComponent: {
-                type: "boolean",
+            "fadeComponent": {
+                "type": "boolean"
             },
-            completeOnContinue: {
-                type: "boolean",
+            "completeOnContinue": {
+                "type": "boolean"
             },
-            animateOldComponentOut: {
-                type: "boolean",
+            "animateOldComponentOut": {
+                "type": "boolean"
             },
-            delay: {
-                type: ["number", "object"],
+            "muted": {
+                "type": "boolean"
             },
-            stiffness: {
-                type: "number",
+            "id": {
+                "type": [
+                    "string",
+                    "number"
+                ]
             },
-            damping: {
-                type: "number",
+            "reversed": {
+                "type": "boolean"
             },
-            mass: {
-                type: "number",
+            "alternate": {
+                "type": "boolean"
             },
-            duration: {
-                type: "number",
-            },
-            visualDuration: {
-                type: "number",
-            },
-            bounce: {
-                type: "number",
-            },
-            velocity: {
-                type: "number",
-            },
-            restSpeed: {
-                type: "number",
-            },
-            restDelta: {
-                type: "number",
-            },
-            bounceStiffness: {
-                type: "number",
-            },
-            bounceDamping: {
-                type: "number",
-            },
-            min: {
-                type: "number",
-            },
-            max: {
-                type: "number",
-            },
-            power: {
-                type: "number",
-            },
-            timeConstant: {
-                type: "number",
-            },
-            isSync: {
-                type: "boolean",
-            },
-            elapsed: {
-                type: "number",
-            },
-            type: {
-                anyOf: [
+            "loop": {
+                "anyOf": [
                     {
-                        const: false,
+                        "type": "number"
                     },
                     {
-                        const: "keyframes",
+                        "const": false
                     },
                     {
-                        type: "object",
-                    },
-                    {
-                        const: "decay",
-                    },
-                    {
-                        const: "spring",
-                    },
-                    {
-                        const: "tween",
-                    },
-                    {
-                        const: "inertia",
-                    },
-                ],
+                        "const": true
+                    }
+                ]
             },
-            autoplay: {
-                type: "boolean",
+            "frameRate": {
+                "type": "number"
             },
-            startTime: {
-                type: "number",
+            "playbackRate": {
+                "type": "number"
             },
-            from: {},
-            inherit: {
-                type: "boolean",
+            "priority": {
+                "type": "number"
             },
-            skipAnimations: {
-                type: "boolean",
+            "duration": {
+                "type": "number"
             },
-            path: {
-                type: "object",
+            "delay": {
+                "type": "number"
             },
-            when: {
-                anyOf: [
+            "loopDelay": {
+                "type": "number"
+            },
+            "autoplay": {
+                "type": "boolean"
+            },
+            "ease": {
+                "anyOf": [
                     {
-                        type: "string",
+                        "const": "linear"
                     },
                     {
-                        const: false,
+                        "const": "none"
                     },
-                ],
+                    {
+                        "const": "in"
+                    },
+                    {
+                        "const": "out"
+                    },
+                    {
+                        "const": "inOut"
+                    },
+                    {
+                        "const": "inQuad"
+                    },
+                    {
+                        "const": "outQuad"
+                    },
+                    {
+                        "const": "inOutQuad"
+                    },
+                    {
+                        "const": "inCubic"
+                    },
+                    {
+                        "const": "outCubic"
+                    },
+                    {
+                        "const": "inOutCubic"
+                    },
+                    {
+                        "const": "inQuart"
+                    },
+                    {
+                        "const": "outQuart"
+                    },
+                    {
+                        "const": "inOutQuart"
+                    },
+                    {
+                        "const": "inQuint"
+                    },
+                    {
+                        "const": "outQuint"
+                    },
+                    {
+                        "const": "inOutQuint"
+                    },
+                    {
+                        "const": "inSine"
+                    },
+                    {
+                        "const": "outSine"
+                    },
+                    {
+                        "const": "inOutSine"
+                    },
+                    {
+                        "const": "inCirc"
+                    },
+                    {
+                        "const": "outCirc"
+                    },
+                    {
+                        "const": "inOutCirc"
+                    },
+                    {
+                        "const": "inExpo"
+                    },
+                    {
+                        "const": "outExpo"
+                    },
+                    {
+                        "const": "inOutExpo"
+                    },
+                    {
+                        "const": "inBounce"
+                    },
+                    {
+                        "const": "outBounce"
+                    },
+                    {
+                        "const": "inOutBounce"
+                    },
+                    {
+                        "const": "inBack"
+                    },
+                    {
+                        "const": "outBack"
+                    },
+                    {
+                        "const": "inOutBack"
+                    },
+                    {
+                        "const": "inElastic"
+                    },
+                    {
+                        "const": "outElastic"
+                    },
+                    {
+                        "const": "inOutElastic"
+                    },
+                    {
+                        "const": "out(p = 1.675)"
+                    },
+                    {
+                        "const": "inOut(p = 1.675)"
+                    },
+                    {
+                        "const": "inBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "outBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inOutBack(overshoot = 1.7)"
+                    },
+                    {
+                        "const": "inElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "outElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "const": "inOutElastic(amplitude = 1, period = .3)"
+                    },
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object"
+                    }
+                ]
             },
-            delayChildren: {
-                type: ["number", "object"],
+            "spring": {
+                "type": "object"
             },
-            staggerChildren: {
-                type: "number",
+            "aliasToRemoveAfter": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            staggerDirection: {
-                type: "number",
+            "tickerAliasToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
             },
-            repeat: {
-                type: "number",
-            },
-            repeatType: {
-                enum: ["loop", "reverse", "mirror"],
-            },
-            repeatDelay: {
-                type: "number",
-            },
-            ease: {
-                anyOf: [
-                    {
-                        type: "object",
-                    },
-                    {
-                        const: "linear",
-                    },
-                    {
-                        const: "easeIn",
-                    },
-                    {
-                        const: "easeOut",
-                    },
-                    {
-                        const: "easeInOut",
-                    },
-                    {
-                        const: "circIn",
-                    },
-                    {
-                        const: "circOut",
-                    },
-                    {
-                        const: "circInOut",
-                    },
-                    {
-                        const: "backIn",
-                    },
-                    {
-                        const: "backOut",
-                    },
-                    {
-                        const: "backInOut",
-                    },
-                    {
-                        const: "anticipate",
-                    },
-                    {
-                        type: "object",
-                    },
-                    {
-                        type: "object",
-                    },
-                ],
-            },
-            times: {
-                type: "object",
-            },
-            reduceMotion: {
-                type: "boolean",
-            },
-            aliasToRemoveAfter: {
-                type: ["string", "object"],
-            },
-            tickerAliasToResume: {
-                type: ["string", "object"],
-            },
-            tickerIdToResume: {
-                type: ["string", "object"],
-            },
+            "tickerIdToResume": {
+                "type": [
+                    "string",
+                    "object"
+                ]
+            }
         },
-        additionalProperties: false,
-    },
+        "additionalProperties": false
+    }
 };

@@ -1,17 +1,21 @@
 import type { CanvasBaseInterface, ImageSprite } from "@drincs/pixi-vn";
 import type {
     AnimationOptions,
-    KeyframesType,
-    ObjectSegment,
-    ObjectSegmentWithTransition,
+    Keyframes,
+    SegmentOptions,
     SequenceOptions,
-} from "@drincs/pixi-vn/motion";
+} from "@drincs/pixi-vn/animejs";
 import type { UPDATE_PRIORITY } from "pixi.js";
 
+/** Anime.js easing name or cubic Bézier control points. */
+type AnimationEase = string | [number, number, number, number];
+
 /**
- * Additional options controlling the animation (duration, easing, repeat, etc.).
+ * Additional options controlling the animation (duration in seconds, easing, loops, etc.).
  */
-export interface PixiVNJsonAnimateBaseOptions extends AnimationOptions {}
+export interface PixiVNJsonAnimateBaseOptions extends AnimationOptions {
+    ease?: AnimationEase;
+}
 /**
  * Animates one or more canvas elements simultaneously using keyframe-based animation.
  */
@@ -24,9 +28,9 @@ export type PixiVNJsonAnimateBase<T extends CanvasBaseInterface<any>> = {
     /**
      * The keyframes that define the animation values over time.
      */
-    keyframes: KeyframesType<T>;
+    keyframes: Keyframes<T>;
     /**
-     * Additional options controlling the animation (duration, easing, repeat, etc.).
+     * Additional options controlling the animation (duration in seconds, easing, loops, etc.).
      */
     options?: PixiVNJsonAnimateBaseOptions;
     /**
@@ -38,6 +42,10 @@ export type PixiVNJsonAnimateBase<T extends CanvasBaseInterface<any>> = {
  * Additional options controlling the sequence playback.
  */
 export interface PixiVNJsonAnimateSequenceOptions extends SequenceOptions {}
+
+interface AnimateSegmentOptions extends SegmentOptions {
+    ease?: AnimationEase;
+}
 /**
  * Animates a canvas element using a sequence of segments (timeline-based animation).
  */
@@ -48,9 +56,9 @@ export type PixiVNJsonAnimateSequence<T extends CanvasBaseInterface<any>> = {
      */
     alias: string;
     /**
-     * Ordered list of animation segments, each optionally including a transition.
+     * Ordered list of animation segments, each optionally including timing and a position.
      */
-    sequence: (ObjectSegment<T> | ObjectSegmentWithTransition<T>)[];
+    sequence: ([Keyframes<T>] | [Keyframes<T>, AnimateSegmentOptions])[];
     /**
      * Additional options controlling the sequence playback.
      */

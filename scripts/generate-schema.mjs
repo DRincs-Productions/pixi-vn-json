@@ -42,6 +42,8 @@ const { schemas, definitions } = generateJsonSchema({
     typeNameOverrides: {
         StorageElementType: { type: ["string", "number", "boolean", "null", "array", "object"] },
         StorageObjectType: { type: "object" },
+        // Anime.js permits custom animated properties alongside known canvas properties.
+        Keyframes: { type: "object", additionalProperties: true },
     },
 });
 

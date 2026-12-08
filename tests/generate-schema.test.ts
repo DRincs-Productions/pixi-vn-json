@@ -65,6 +65,22 @@ describe("generate-schema script", () => {
         expect(resolvedProps.additionalProperties).toBe(false);
     });
 
+    it("uses Anime.js playback options and exact sequence tuple shapes", () => {
+        const { definitions } = readGeneratedSchema();
+        const { properties } = definitions.PixiVNJsonAnimateBaseOptions;
+        expect(properties).toHaveProperty("loopDelay");
+        expect(properties).toHaveProperty("spring");
+        expect(properties).not.toHaveProperty("repeat");
+        const [single, withOptions] =
+            definitions.PixiVNJsonAnimateSequence.properties.sequence.items.anyOf;
+        expect(single).toMatchObject({ type: "array", minItems: 1, maxItems: 1 });
+        expect(withOptions).toMatchObject({ type: "array", minItems: 2, maxItems: 2 });
+        const schema = { definitions };
+        const options = resolveRef(schema, withOptions.items[1]);
+        expect(options.properties).toHaveProperty("position");
+        expect(options.properties).not.toHaveProperty("at");
+    });
+
     it("de-duplicates repeated external types via $ref instead of ballooning the schema", () => {
         // Regression guard: before de-duplicating identical named external types (the same
         // `SpriteOptions`-derived shape appears under image show/edit, inside

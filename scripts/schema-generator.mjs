@@ -208,7 +208,16 @@ export function generateJsonSchema(options) {
 
             case ts.SyntaxKind.TupleType: {
                 const elements = node.elements.map((el) => convertTypeNode(el, ctx));
-                return { type: "array", items: elements };
+                const fixedLength = node.elements.every((element) =>
+                    ts.isNamedTupleMember(element)
+                        ? !element.questionToken && !element.dotDotDotToken
+                        : !ts.isOptionalTypeNode(element) && !ts.isRestTypeNode(element),
+                );
+                return {
+                    type: "array",
+                    items: elements,
+                    ...(fixedLength && { minItems: elements.length, maxItems: elements.length }),
+                };
             }
 
             case ts.SyntaxKind.UnionType: {
