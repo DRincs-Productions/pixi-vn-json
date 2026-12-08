@@ -1,14 +1,20 @@
 {
   "name": "@drincs/pixi-vn-json",
+  "description": "Pixi'VN can be integrated with JSON files to create a visual novel.",
   "version": "1.17.0",
   "type": "module",
-  "description": "Pixi'VN can be integrated with JSON files to create a visual novel.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "scripts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "workspaces": [
+    "playground"
   ],
   "scripts": {
     "dev": "tsup --watch",
@@ -20,7 +26,12 @@
     "check": "biome check",
     "format": "biome format --write",
     "test": "vitest",
-    "docs": "typedoc"
+    "test:cdn": "bun run build && node scripts/test-pencode-local.mjs",
+    "docs": "typedoc",
+    "playground:install": "bun install --frozen-lockfile --filter playground",
+    "playground:dev": "bun run build && bun run --filter playground dev",
+    "playground:preview": "bun run build && bun run --filter playground build && bun run --filter playground preview",
+    "skills:validate": "node scripts/validate-skills.mjs"
   },
   "exports": {
     ".": {
@@ -29,7 +40,7 @@
       "require": "./dist/index.cjs",
       "default": "./dist/index.mjs"
     },
-    "./core": {
+        "./core": {
       "types": "./dist/core.d.ts",
       "import": "./dist/core.mjs",
       "require": "./dist/core.cjs",
@@ -110,20 +121,21 @@
   "homepage": "https://pixi-vn.com/jsdoc/pixi-vn-json",
   "funding": "https://github.com/DRincs-Productions/pixi-vn?sponsor=1",
   "devDependencies": {
-    "@biomejs/biome": "^2.4.14",
+    "@biomejs/biome": "latest",
     "@types/crypto-js": "^4.2.2",
     "crypto-js": "^4.2.0",
-    "jsdom": "^29.1.1",
+    "jsdom": "^27.4.0",
     "pixi.js": "^8.18.1",
     "ts-json-schema-generator": "^2.9.0",
     "ts-node": "^10.9.2",
-    "tsup": "^8.5.1",
-    "typedoc": "^0.28.19",
-    "typedoc-plugin-markdown": "^4.11.0",
+    "tsup": "^9.0.0",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.13.1",
     "typescript": "^6.0.3",
     "typescript-json-schema": "^0.67.2",
+    "vite": "^8.0.10",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^4.1.7"
+    "vitest": "^4.1.5"
   },
   "peerDependencies": {
     "@drincs/pixi-vn": ">=1.10.0",
@@ -135,7 +147,7 @@
     "json",
     "novel",
     "pixi",
-    "pixi-js",
+    "pixi-vn",
     "visual",
     "visual-novel"
   ]
