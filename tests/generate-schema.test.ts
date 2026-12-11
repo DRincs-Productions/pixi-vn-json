@@ -81,6 +81,45 @@ describe("generate-schema script", () => {
         expect(options.properties).not.toHaveProperty("at");
     });
 
+    it("marks the old animation shapes as deprecated and keeps the new ones", () => {
+        const { definitions } = readGeneratedSchema();
+        expect(definitions.PixiVNJsonAnimateBase.deprecated).toBe(true);
+        expect(definitions.PixiVNJsonAnimateSequence.deprecated).toBe(true);
+        expect(definitions.PixiVNJsonAnimate.deprecated).toBeUndefined();
+        expect(definitions.PixiVNJsonAnimate.required).toEqual(["type", "alias", "props"]);
+        expect(definitions.PixiVNJsonTimeline.required).toEqual(["type", "steps"]);
+        expect(definitions.PixiVNJsonCanvasAnimate.anyOf).toHaveLength(4);
+    });
+
+    it("types the options of `props` and still accepts any property to animate", () => {
+        // `props` is `Keyframes & options`: a plain `allOf` of an open record and a closed options
+        // object would reject every property to animate (`x`, `alpha`, ...).
+        const schema = readGeneratedSchema();
+        for (const props of [
+            resolveRef(schema, schema.definitions.PixiVNJsonAnimate.properties.props),
+            resolveRef(schema, schema.definitions.PixiVNJsonTimelineAdd.properties.props),
+        ]) {
+            expect(props.allOf).toBeUndefined();
+            expect(props.additionalProperties).toBe(true);
+            expect(props.properties).toHaveProperty("duration");
+            expect(props.properties).toHaveProperty("ease");
+            // The interpreter sets the Anime.js id of every animation (see withAnimationId).
+            expect(props.properties.id).toBe(false);
+        }
+    });
+
+    it("rejects an `id` in the options of animations, effects and transitions", () => {
+        const { definitions } = readGeneratedSchema();
+        for (const name of [
+            "PixiVNJsonAnimateBaseOptions",
+            "PixiVNJsonAnimateSequenceOptions",
+            "External_ShakeEffectProps_d1",
+            "External_MoveInOutProps_d1",
+        ]) {
+            expect(definitions[name].properties.id).toBe(false);
+        }
+    });
+
     it("de-duplicates repeated external types via $ref instead of ballooning the schema", () => {
         // Regression guard: before de-duplicating identical named external types (the same
         // `SpriteOptions`-derived shape appears under image show/edit, inside

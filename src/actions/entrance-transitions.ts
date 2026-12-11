@@ -57,42 +57,43 @@ export async function executeEntranceTransition(
     transitionType: EntranceTransitionType,
     props?: object,
 ): Promise<string[] | undefined> {
+    const target = { alias, component };
     switch (transitionType) {
         case "dissolve":
-            return transitions.showWithDissolve(alias, component, props);
+            return transitions.showWithDissolve(target, props);
         case "fade":
-            return transitions.showWithFade(alias, component, props);
+            return transitions.showWithFade(target, props);
         case "movein":
-            return transitions.moveIn(alias, component, props);
+            return transitions.moveIn(target, props);
         case "zoomin":
-            return transitions.zoomIn(alias, component, props);
+            return transitions.zoomIn(target, props);
         case "pushin":
-            return transitions.pushIn(alias, component, props);
+            return transitions.pushIn(target, props);
         case "wipein":
-            return transitions.wipeIn(alias, component, props);
+            return transitions.wipeIn(target, props);
         case "irisin":
-            return transitions.irisIn(alias, component, props);
+            return transitions.irisIn(target, props);
         case "splitin":
-            return transitions.splitIn(alias, component, props);
+            return transitions.splitIn(target, props);
         case "blurin":
-            return transitions.blurIn(alias, component, props);
+            return transitions.blurIn(target, props);
         case "pixelatein":
-            return transitions.pixelateIn(alias, component, props);
+            return transitions.pixelateIn(target, props);
         case "flashin":
-            return transitions.flashIn(alias, component, props);
+            return transitions.flashIn(target, props);
         case "glitchin":
-            return transitions.glitchIn(alias, component, props);
+            return transitions.glitchIn(target, props);
         case "twistin":
-            return transitions.twistIn(alias, component, props);
+            return transitions.twistIn(target, props);
         case "warpin":
-            return transitions.warpIn(alias, component, props);
+            return transitions.warpIn(target, props);
         case "ripplein":
-            return transitions.rippleIn(alias, component, props);
+            return transitions.rippleIn(target, props);
         case "noisedissolvein":
-            return transitions.noiseDissolveIn(alias, component, props);
+            return transitions.noiseDissolveIn(target, props);
         case "tvin":
-            return transitions.tvIn(alias, component, props);
+            return transitions.tvIn(target, props);
         case "pinchin":
-            return transitions.pinchIn(alias, component, props);
+            return transitions.pinchIn(target, props);
     }
 }

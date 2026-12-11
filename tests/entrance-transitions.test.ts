@@ -94,12 +94,15 @@ test.each([
 
         const result = await executeEntranceTransition("flowerTop", component, type, props);
 
-        expect(transitions[fnName]).toHaveBeenCalledWith("flowerTop", component, props);
+        expect(transitions[fnName]).toHaveBeenCalledWith({ alias: "flowerTop", component }, props);
         expect(result).toEqual([`ticker-${type}`]);
     },
 );
 
 test("executeEntranceTransition forwards undefined props (no props given) untouched", async () => {
     await executeEntranceTransition("flowerTop", undefined, "dissolve");
-    expect(transitions.showWithDissolve).toHaveBeenCalledWith("flowerTop", undefined, undefined);
+    expect(transitions.showWithDissolve).toHaveBeenCalledWith(
+        { alias: "flowerTop", component: undefined },
+        undefined,
+    );
 });

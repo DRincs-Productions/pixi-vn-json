@@ -1,3 +1,4 @@
+import { type PixiVNJsonStepContext, withAnimationId } from "@/interpreter/animation-id";
 import { functionOperation } from "@/utils/function-utility";
 import { operationStringToString } from "@/utils/operationtoconvert";
 import type { StepLabelPropsType } from "@drincs/pixi-vn";
@@ -18,19 +19,24 @@ import type {
  * @param origin - The operation or conditional expression to execute.
  * @param props - The current step label props.
  * @param operationStringConvert - Optional converter for `operationtoconvert` string operations.
+ * @param context - The label step the operation runs in: the animation it starts gets the
+ * Anime.js `id` `"{label id} - {name} - {step index}"` (see {@link withAnimationId}).
  */
 export async function runOperation(
     origin: PixiVNJsonOperation | PixiVNJsonIfElse<PixiVNJsonOperation> | PixiVNJsonOperationString,
     props: StepLabelPropsType,
     operationStringConvert?: (value: string) => Promise<PixiVNJsonOperation | undefined>,
+    context?: PixiVNJsonStepContext,
 ) {
-    const operation = JsonUnifier.getLogichValue<PixiVNJsonOperation | PixiVNJsonOperationString>(
+    const value = JsonUnifier.getLogichValue<PixiVNJsonOperation | PixiVNJsonOperationString>(
         origin,
         props,
     );
-    if (!operation) {
+    if (!value) {
         return;
     }
+    const operation =
+        context && value.type !== "operationtoconvert" ? withAnimationId(value, context) : value;
     switch (operation.type) {
         case "sound":
             JsonUnifier.soundOperation(operation);
@@ -68,7 +74,7 @@ export async function runOperation(
                 const stringOperation = operationStringToString(operation, props);
                 const op = await operationStringConvert(stringOperation);
                 if (op) {
-                    await runOperation(op, props, operationStringConvert);
+                    await runOperation(op, props, operationStringConvert, context);
                 }
             }
             break;
@@ -77,10 +83,26 @@ export async function runOperation(
             JsonUnifier.narrationOperation(operation);
             break;
         case "shake":
+        case "bounce":
+        case "pulse":
+        case "hop":
+        case "wiggle":
+        case "nod":
+        case "sway":
+        case "punch":
+        case "glitch":
+        case "chromatic-aberration":
+        case "shockwave":
+        case "radial-blur":
+        case "blur-pulse":
+        case "vignette-pulse":
+        case "desaturate":
+        case "glow-pulse":
             await JsonUnifier.effectOperation(operation);
             break;
         case "animate":
         case "animate-sequence":
+        case "timeline":
             JsonUnifier.animateOperation(operation);
             break;
         case "function":

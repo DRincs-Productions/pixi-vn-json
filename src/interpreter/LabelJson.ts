@@ -99,8 +99,8 @@ export default class LabelJson<T extends {} = object> extends LabelAbstract<Labe
 
     private _steps: (PixiVNJsonLabelStep | (() => PixiVNJsonLabelStep))[];
     get steps(): StepLabelType<T>[] {
-        return this._steps.map((step) => {
-            return this.stepConverter(step);
+        return this._steps.map((step, stepIndex) => {
+            return this.stepConverter(step, stepIndex);
         });
     }
     get stepCount(): number {
@@ -111,7 +111,7 @@ export default class LabelJson<T extends {} = object> extends LabelAbstract<Labe
             return undefined;
         }
         const step = this._steps[stepId];
-        return this.stepConverter(step);
+        return this.stepConverter(step, stepId);
     }
 
     private operationStringConvert?: (
@@ -223,6 +223,7 @@ export default class LabelJson<T extends {} = object> extends LabelAbstract<Labe
 
     private stepConverter(
         stepProp: PixiVNJsonLabelStep | (() => PixiVNJsonLabelStep),
+        stepIndex: number,
     ): StepLabelType<T> {
         return async (props) => {
             let step: PixiVNJsonLabelStep = typeof stepProp === "function" ? stepProp() : stepProp;
@@ -233,7 +234,10 @@ export default class LabelJson<T extends {} = object> extends LabelAbstract<Labe
                 : undefined;
             const { operations = [] } = step;
             for (const operation of operations) {
-                await runOperation(operation, props, operationStringConvert);
+                await runOperation(operation, props, operationStringConvert, {
+                    labelId: this.id,
+                    stepIndex,
+                });
             }
 
             let { labelToOpen: tempLabelToOpen = [] } = step;

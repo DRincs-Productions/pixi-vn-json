@@ -47,78 +47,78 @@ async function showCanvasElement(
     operation: PixiVNJsonCanvasShow,
     transition: PixiVNJsonMediaTransiotions,
 ) {
-    const { alias } = operation;
+    const target = { alias: operation.alias, component: element };
     const { props, priority } = transition as { props?: any; priority?: UPDATE_PRIORITY };
     switch (transition.type) {
         case "fade":
-            await transitions.showWithFade(alias, element, props, priority);
+            await transitions.showWithFade(target, props, priority);
             break;
         case "dissolve":
-            await transitions.showWithDissolve(alias, element, props, priority);
+            await transitions.showWithDissolve(target, props, priority);
             break;
         case "movein":
         case "moveout":
-            await transitions.moveIn(alias, element, props, priority);
+            await transitions.moveIn(target, props, priority);
             break;
         case "zoomin":
         case "zoomout":
-            await transitions.zoomIn(alias, element, props, priority);
+            await transitions.zoomIn(target, props, priority);
             break;
         case "pushin":
         case "pushout":
-            await transitions.pushIn(alias, element, props, priority);
+            await transitions.pushIn(target, props, priority);
             break;
         case "wipein":
         case "wipeout":
-            await transitions.wipeIn(alias, element, props, priority);
+            await transitions.wipeIn(target, props, priority);
             break;
         case "irisin":
         case "irisout":
-            await transitions.irisIn(alias, element, props, priority);
+            await transitions.irisIn(target, props, priority);
             break;
         case "splitin":
         case "splitout":
-            await transitions.splitIn(alias, element, props, priority);
+            await transitions.splitIn(target, props, priority);
             break;
         case "blurin":
         case "blurout":
-            await transitions.blurIn(alias, element, props, priority);
+            await transitions.blurIn(target, props, priority);
             break;
         case "pixelatein":
         case "pixelateout":
-            await transitions.pixelateIn(alias, element, props, priority);
+            await transitions.pixelateIn(target, props, priority);
             break;
         case "flashin":
         case "flashout":
-            await transitions.flashIn(alias, element, props, priority);
+            await transitions.flashIn(target, props, priority);
             break;
         case "glitchin":
         case "glitchout":
-            await transitions.glitchIn(alias, element, props, priority);
+            await transitions.glitchIn(target, props, priority);
             break;
         case "twistin":
         case "twistout":
-            await transitions.twistIn(alias, element, props, priority);
+            await transitions.twistIn(target, props, priority);
             break;
         case "warpin":
         case "warpout":
-            await transitions.warpIn(alias, element, props, priority);
+            await transitions.warpIn(target, props, priority);
             break;
         case "ripplein":
         case "rippleout":
-            await transitions.rippleIn(alias, element, props, priority);
+            await transitions.rippleIn(target, props, priority);
             break;
         case "noisedissolvein":
         case "noisedissolveout":
-            await transitions.noiseDissolveIn(alias, element, props, priority);
+            await transitions.noiseDissolveIn(target, props, priority);
             break;
         case "tvin":
         case "tvout":
-            await transitions.tvIn(alias, element, props, priority);
+            await transitions.tvIn(target, props, priority);
             break;
         case "pinchin":
         case "pinchout":
-            await transitions.pinchIn(alias, element, props, priority);
+            await transitions.pinchIn(target, props, priority);
             break;
     }
 }
@@ -565,27 +565,44 @@ export async function effectOperation(operation: PixiVNJsonCanvasEffect) {
 }
 
 /**
- * Starts a keyframe animation or animation sequence on a canvas element.
+ * Starts an animation or a timeline on canvas elements. The deprecated `keyframes`/`options` and
+ * `animate-sequence` shapes run through the same current `canvas.animate`/`canvas.timeline` API.
  *
  * @param operation - The animate operation descriptor.
  */
 export function animateOperation(operation: PixiVNJsonCanvasAnimate) {
     switch (operation.type) {
         case "animate":
-            canvas.animate(
-                operation.alias,
-                operation.keyframes,
-                operation.options,
-                operation.priority,
-            );
+            if ("props" in operation) {
+                canvas.animate(operation.alias, operation.props, operation.priority);
+            } else {
+                canvas.animate(
+                    operation.alias,
+                    { ...operation.keyframes, ...operation.options },
+                    operation.priority,
+                );
+            }
             break;
-        case "animate-sequence":
-            canvas.animate(
-                operation.alias,
-                operation.sequence,
-                operation.options,
-                operation.priority,
-            );
+        case "animate-sequence": {
+            const timeline = canvas.timeline(operation.options, operation.priority);
+            for (const [keyframes, segmentOptions] of operation.sequence) {
+                const { position, ...timing } = segmentOptions ?? {};
+                timeline.add(operation.alias, { ...keyframes, ...timing }, position);
+            }
+            timeline.play();
             break;
+        }
+        case "timeline": {
+            const timeline = canvas.timeline(operation.options, operation.priority);
+            for (const step of operation.steps) {
+                if (step.type === "label") {
+                    timeline.label(step.name, step.position);
+                } else {
+                    timeline.add(step.alias, step.props, step.position);
+                }
+            }
+            timeline.play();
+            break;
+        }
     }
 }

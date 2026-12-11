@@ -227,7 +227,7 @@ export function generateJsonSchema(options) {
 
             case ts.SyntaxKind.IntersectionType: {
                 const types = node.types.map((t) => convertTypeNode(t, ctx));
-                return { allOf: types };
+                return mergeObjectSchemas(types);
             }
 
             case ts.SyntaxKind.ParenthesizedType: {
@@ -680,19 +680,22 @@ export function generateJsonSchema(options) {
         const required = new Set();
         let additionalProperties;
         let anyClosed = false;
+        let anyOpen = false;
         for (const s of resolved) {
             if (s.properties) Object.assign(properties, s.properties);
             if (s.required) for (const name of s.required) required.add(name);
             if (s.additionalProperties === false) {
                 anyClosed = true;
             } else if (s.additionalProperties !== undefined) {
+                anyOpen = true;
                 additionalProperties = s.additionalProperties;
             }
         }
-        // A closed (`additionalProperties: false`) branch wins over a permissive one: the merged
-        // interface's members are exactly the union already collected above, so nothing outside
-        // that union should validate either — matches how TS itself treats `A & B`.
-        if (anyClosed) additionalProperties = false;
+        // A closed (`additionalProperties: false`) branch wins over a branch that just doesn't say:
+        // the merged interface's members are exactly the union already collected above. A branch
+        // that is an open record (an index signature, e.g. `Keyframes & AnimationOptions`) keeps
+        // the result open, as TS does: its known members stay typed, any other key is allowed.
+        if (anyClosed && !anyOpen) additionalProperties = false;
 
         const merged = { type: "object" };
         if (Object.keys(properties).length > 0) merged.properties = properties;
@@ -801,10 +804,13 @@ export function generateJsonSchema(options) {
             }
         }
 
-        if (description) {
-            return { description, ...baseSchema };
-        }
-        return baseSchema;
+        // JSON Schema 2019-09 `deprecated` annotation: editors (and Ajv, which ignores it) still accept the value.
+        const deprecated = ts.getJSDocTags(node).some((tag) => tag.tagName.text === "deprecated");
+        const annotations = {
+            ...(description ? { description } : {}),
+            ...(deprecated ? { deprecated: true } : {}),
+        };
+        return Object.keys(annotations).length ? { ...annotations, ...baseSchema } : baseSchema;
     }
 
     /** Finds a top-level interface/type-alias declaration named `name` in any of `rootFiles`. */

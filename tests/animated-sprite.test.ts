@@ -56,7 +56,8 @@ test("asprite show with a transition loads and starts the sprite", async () => {
     });
 
     expect(mocks.load).toHaveBeenCalledOnce();
-    const [alias, sprite] = mocks.showWithFade.mock.calls[0] as unknown[];
+    const [target] = mocks.showWithFade.mock.calls[0] as unknown[];
+    const { alias, component: sprite } = target as { alias: string; component: unknown };
     expect(alias).toBe("walk");
     expect(sprite).toBeInstanceOf(canvasApi.AnimatedSprite);
     expect((sprite as canvasApi.AnimatedSprite).playing).toBe(true);

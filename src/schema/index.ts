@@ -27,10 +27,17 @@ export type {
     PixiVNJsonVideoPauseResume,
 } from "@/schema/PixiVNJsonCanvas";
 export type {
+    PixiVNJsonAnimate,
     PixiVNJsonAnimateBase,
     PixiVNJsonAnimateBaseOptions,
+    PixiVNJsonAnimateProps,
     PixiVNJsonAnimateSequence,
     PixiVNJsonAnimateSequenceOptions,
+    PixiVNJsonTimeline,
+    PixiVNJsonTimelineAdd,
+    PixiVNJsonTimelineLabel,
+    PixiVNJsonTimelinePosition,
+    PixiVNJsonTimelineTiming,
     default as PixiVNJsonCanvasAnimate,
 } from "@/schema/PixiVNJsonCanvasAnimate";
 export type {

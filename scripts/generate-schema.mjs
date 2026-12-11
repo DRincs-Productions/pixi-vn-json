@@ -47,6 +47,29 @@ const { schemas, definitions } = generateJsonSchema({
     },
 });
 
+// The interpreter gives every animation it starts the Anime.js `id` "{label id} - {name} - {step}"
+// (see `withAnimationId`), so the animation, effect and transition options of a JSON file must not
+// set one: `id: false` makes a validator reject it.
+const ANIMATION_OPTION_DEFINITION =
+    /^(PixiVNJsonAnimate|PixiVNJsonTimeline|AnimateSegmentOptions)|(EffectProps|TransitionProps|InOutProps)_d\d+$/;
+/** Forbids `id` in `schema` and in the schemas inlined in it (not in the ones it references). */
+function forbidId(schema) {
+    if (!schema || typeof schema !== "object") return;
+    if (Array.isArray(schema)) return schema.forEach(forbidId);
+    if (schema.properties?.id) {
+        schema.properties.id = false;
+        if (Array.isArray(schema.required)) {
+            schema.required = schema.required.filter((key) => key !== "id");
+        }
+    }
+    for (const [key, value] of Object.entries(schema)) {
+        if (key !== "id") forbidId(value);
+    }
+}
+for (const [name, definition] of Object.entries(definitions)) {
+    if (ANIMATION_OPTION_DEFINITION.test(name)) forbidId(definition);
+}
+
 const rootSchema = definitions[schemas.PixiVNJson.$ref.replace("#/definitions/", "")];
 
 // ─── Output ───────────────────────────────────────────────────────────────────
