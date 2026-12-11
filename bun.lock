@@ -22,7 +22,7 @@
         "vitest": "^4.1.5",
       },
       "peerDependencies": {
-        "@drincs/pixi-vn": ">=1.10.0",
+        "@drincs/pixi-vn": ">=1.10.4",
         "zod": ">=4.4.0",
       },
     },
@@ -127,7 +127,7 @@
 
     "@csstools/css-tokenizer": ["@csstools/css-tokenizer@4.0.3", "", {}, "sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA=="],
 
-    "@drincs/pixi-vn": ["@drincs/pixi-vn@1.10.0", "", { "dependencies": { "tinyglobby": "^0.2.16" }, "peerDependencies": { "@pixi/devtools": ">=2.0.1", "animejs": ">=5.0.0", "motion": ">=12.38.0", "pixi-filters": ">=6.1.0", "pixi.js": ">=8.17.0", "tone": ">=15.1.0", "vite": ">=5.0.0" }, "optionalPeers": ["motion", "vite"] }, "sha512-9B5KDY0zDpan0AXv/dATVLkkMS2s/E6O9isc/ZRvPPyyTF4E60Vw+zTjutYg3yhc6toR9c+EXPeUmJ5gDs2O/Q=="],
+    "@drincs/pixi-vn": ["@drincs/pixi-vn@1.10.4", "", { "dependencies": { "tinyglobby": "^0.2.16" }, "peerDependencies": { "@pixi/devtools": ">=2.0.1", "animejs": ">=5.0.0", "motion": ">=12.38.0", "pixi-filters": ">=6.1.0", "pixi.js": ">=8.17.0", "tone": ">=15.1.0", "vite": ">=5.0.0" }, "optionalPeers": ["motion", "vite"] }, "sha512-EsC5qDeuriH5FwPOrz2huB2iVxXwXBXp+PsfffOr2H/NE6vRAtLY5HYRcuBUnVT9QglnwhKZoUxwMnFmA5lMtA=="],
 
     "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
 
